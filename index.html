@@ -5,51 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Onshelf Bin Tool</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--bd:#e3e6ea;--ac:#1d6fe8;--acx:#fff;--ok:#14803c;--err:#c62828;
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--bd:#e3e6ea;--ac:#1d6fe8;--acx:#fff;--ok:#14803c;--err:#c62828;--warn:#b45309;--soft:#eef3fb;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1e2126;--tx:#eceff3;--mut:#9aa3af;--bd:#2f343b;--ac:#5b9bff;--acx:#0b1220;--ok:#4ade80;--err:#ff7b7b;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1e2126;--tx:#eceff3;--mut:#9aa3af;--bd:#2f343b;--ac:#5b9bff;--acx:#0b1220;--ok:#4ade80;--err:#ff7b7b;--warn:#fbbf24;--soft:#232a36;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:12px}
+.wrap{max-width:960px;margin:0 auto;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.top .who{font-size:17px}
+.topr{display:flex;gap:6px;align-items:center}
+.lang{display:flex;gap:4px}
+.lang button,.sm{padding:6px 11px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.lang button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
-.tab{flex:1;padding:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:16px;font-weight:600;cursor:pointer}
+.tab{flex:1;padding:12px 6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
 .tab.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
 h2{margin:0 0 8px;font-size:15px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.row{display:flex;gap:8px}
+.row{display:flex;gap:8px}.wrapr{flex-wrap:wrap}
 input,select{flex:1;min-width:0;padding:13px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input[type=checkbox]{flex:none;width:22px;height:22px;padding:0}
 button{font:inherit;cursor:pointer}
 .btn{padding:12px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600}
 .btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .btn.g{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.d{color:var(--err);border-color:var(--err)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.sm.d{color:var(--err);border-color:var(--err)}
 .binb{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .binb b{font-size:24px}
 .item{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--bd)}
-.item .s{flex:1;word-break:break-all;font-weight:600}
+.item .s{flex:1;word-break:break-all;font-weight:600;cursor:pointer}
 .q{display:flex;align-items:center;gap:6px}
 .q button{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:18px}
 .q span{min-width:30px;text-align:center;font-weight:700}
 .mut{color:var(--mut);font-size:14px}
 .msg{min-height:22px;font-size:14px;margin-top:6px}
 .msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
-.stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.ban{background:var(--card);border:1px solid var(--err);color:var(--err);padding:10px;border-radius:10px;margin-bottom:12px;font-size:14px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 10px}
 .stats div{font-size:14px;color:var(--mut)}.stats b{display:block;font-size:22px;color:var(--tx)}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
 th{color:var(--mut);font-weight:600}
-.ban{background:var(--card);border:1px solid var(--err);color:var(--err);padding:10px;border-radius:10px;margin-bottom:12px;font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);margin-left:6px;vertical-align:middle}
+.pill.open{color:var(--warn);border-color:var(--warn)}.pill.done,.pill.on{color:var(--ok);border-color:var(--ok)}.pill.off{color:var(--err);border-color:var(--err)}
+.pill.adm{color:var(--ac);border-color:var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.sess{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-top:10px;background:var(--bg)}
+.sess .h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sess .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dh{font-weight:700;margin-top:14px;color:var(--mut)}
+.det{margin-top:8px;border-top:1px dashed var(--bd);padding-top:6px}
+.bl{padding:6px 0;border-bottom:1px solid var(--bd)}
+.bl .sk{font-size:14px;color:var(--mut);word-break:break-word}
+.ur{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--bd)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:none;flex-direction:column;justify-content:center;padding:16px}
 .ov.on{display:flex}
 #reader{width:100%;max-width:480px;margin:0 auto;background:#000;border-radius:12px;overflow:hidden}
 .ov .btn{max-width:480px;width:100%;margin:12px auto 0}
 #ovm{color:#fff;text-align:center;margin-top:10px;font-size:14px}
-.pinbox{max-width:360px;width:100%;margin:0 auto;background:var(--card);border-radius:14px;padding:18px}
-.pinbox .btn{width:auto;max-width:none;margin:0;flex:0 0 auto}
-.pinbox input{flex:1 1 auto;width:100%}
-.item .s{cursor:pointer}
-.q .ed{font-size:15px}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #sheet.on{display:block}
 #sheet .in{max-width:480px;margin:0 auto;background:var(--card);border:2px solid var(--ac);border-radius:16px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
@@ -57,72 +75,55 @@ th{color:var(--mut);font-weight:600}
 #cfW{min-height:20px;color:var(--err);font-size:14px;margin:6px 0 10px;font-weight:600}
 #sheet .btns{display:flex;gap:10px}
 #sheet .btns .btn{flex:1;padding:15px;font-size:18px}
-.lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
-.lang button{padding:6px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font-size:14px;font-weight:600}
-.lang button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
-.hide{display:none}
-.ubar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.ubar b{font-size:17px}
-.sbar{border:2px solid var(--ok)}
-.sbar .t{font-weight:700;margin-bottom:2px}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid var(--bd)}
-.pill.open{color:#b45309;border-color:#b45309}.pill.done{color:var(--ok);border-color:var(--ok)}
-.sess{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}
-.sess:first-child{border-top:0}
-.sess .i{flex:1;min-width:0}.sess .i b{font-size:16px}
-.sess .btn{padding:9px 12px;white-space:nowrap}
-.sess .acts{display:flex;gap:8px;align-items:center}
-.btn.d{color:var(--err);border-color:var(--err)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:35;display:none;align-items:center;justify-content:center;padding:14px}
+#modal.on{display:flex}
+#mBox{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+#mBox h3{margin:0 0 10px}
+#mBox label{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+#mBox input,#mBox select{width:100%;margin-top:4px}
+.crow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.erow{display:flex;gap:6px;margin-top:6px}.erow .qin{flex:0 0 90px}
+#mF{display:flex;gap:10px;margin-top:14px}#mF .btn{flex:1}
+#login{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+#login.on{display:flex}
+.lbox{width:100%;max-width:380px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.lbox h1{margin:0 0 4px;font-size:22px}
+.lbox input{width:100%;margin-top:10px}
+.hide{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="lang"><button id="lEn">English</button><button id="lHi">हिन्दी</button></div>
-  <div class="tabs">
-    <button class="tab on" id="t1" data-i="tab_scan"></button>
-    <button class="tab" id="t2" data-i="tab_data"></button>
+  <div id="topbar" class="top hide">
+    <div class="who"><b id="whoName"></b><span id="whoRole" class="pill"></span></div>
+    <div class="topr"><div class="lang"><button data-l="en">English</button><button data-l="hi">हिन्दी</button></div><button class="sm" id="logout" data-i="logout"></button></div>
   </div>
   <div id="ban" class="ban hide"></div>
+  <div id="tabs" class="tabs hide">
+    <button class="tab on" id="t1" data-i="tab_scan"></button>
+    <button class="tab" id="t2"></button>
+    <button class="tab hide" id="t3" data-i="tab_users"></button>
+  </div>
 
-  <div id="v1">
+  <!-- ===== SCAN ===== -->
+  <div id="v1" class="hide">
     <div class="msg" id="msgTop"></div>
-    <div class="card hide" id="nameCard">
-      <h2 data-i="name_h"></h2>
-      <div class="row">
-        <input id="nameIn" name="o_user_nm" data-ph="ph_name" autocomplete="off">
-        <button class="btn p" id="nameOk" data-i="ok"></button>
+    <div class="card hide" id="sessBar" style="border-color:var(--warn)">
+      <div class="binb">
+        <div><div style="font-weight:700" data-i="sess_on"></div><div class="mut" id="sessInfo"></div></div>
       </div>
-      <div class="mut" style="margin-top:8px" data-i="name_note"></div>
-    </div>
-    <div class="ubar hide" id="uBar">
-      <div>👤 <b id="uName"></b></div>
-      <button class="btn" id="uChg" data-i="chg_name"></button>
-    </div>
-    <div class="card sbar hide" id="sessBar">
-      <div class="t" data-i="sess_on"></div>
-      <div class="mut" id="sessInfo"></div>
       <button class="btn g" id="complete" style="width:100%;margin-top:10px;padding:14px;font-size:17px" data-i="complete"></button>
     </div>
-    <div class="card hide" id="binCard">
+    <div class="card" id="binCard">
       <h2 data-i="step1"></h2>
-      <div class="row">
-        <input id="binIn" name="o_bin_no" value="" data-ph="ph_bin" autocomplete="off" autocapitalize="characters">
-        <button class="btn p" id="binOk" data-i="ok"></button>
-      </div>
+      <div class="row"><input id="binIn" data-ph="ph_bin" autocomplete="off" autocapitalize="characters"><button class="btn p" id="binOk" data-i="ok"></button></div>
       <div class="row" style="margin-top:8px"><button class="btn" id="binCam" style="width:100%" data-i="cam_bin"></button></div>
     </div>
-
     <div id="work" class="hide">
-      <div class="card binb">
-        <div><div class="mut" data-i="cur_bin"></div><b id="binName"></b></div>
-        <button class="btn" id="binChg" data-i="chg_bin"></button>
-      </div>
+      <div class="card binb"><div><div class="mut" data-i="cur_bin"></div><b id="binName"></b></div><button class="btn" id="binChg" data-i="chg_bin"></button></div>
       <div class="card">
         <h2 data-i="step2"></h2>
-        <div class="row">
-          <input id="skuIn" data-ph="ph_sku" autocomplete="off" autocapitalize="characters">
-          <button class="btn p" id="skuOk" data-i="add"></button>
-        </div>
+        <div class="row"><input id="skuIn" data-ph="ph_sku" autocomplete="off" autocapitalize="characters"><button class="btn p" id="skuOk" data-i="add"></button></div>
         <div class="row" style="margin-top:8px"><button class="btn" id="skuCam" style="width:100%" data-i="cam_sku"></button></div>
         <div class="msg" id="msg"></div>
       </div>
@@ -134,258 +135,332 @@ th{color:var(--mut);font-weight:600}
     </div>
   </div>
 
+  <!-- ===== MY WORK / REPORTS ===== -->
   <div id="v2" class="hide">
     <div class="card">
-      <div class="stats">
-        <div><b id="sB">0</b><span data-i="st_bins"></span></div>
-        <div><b id="sR">0</b><span data-i="st_rows"></span></div>
-        <div><b id="sQ">0</b><span data-i="st_qty"></span></div>
+      <div class="row wrapr">
+        <select id="pre" style="min-width:150px"></select>
+        <button class="btn" id="rf" title="Refresh">🔄</button>
       </div>
-      <div class="row" style="margin-bottom:8px"><select id="dsel"></select><button class="btn" id="rf" title="Refresh">🔄</button></div>
-      <div class="row" style="flex-wrap:wrap">
-        <button class="btn p" id="dl" style="flex:1" data-i="dl_all"></button>
-        <button class="btn" id="clr" data-i="clr"></button>
+      <div class="row wrapr hide" id="custom" style="margin-top:8px">
+        <label class="mut" style="align-self:center" data-i="from"></label><input type="date" id="dFrom">
+        <label class="mut" style="align-self:center" data-i="to"></label><input type="date" id="dTo">
       </div>
-      <div class="mut" style="margin-top:8px" data-i="note"></div>
+      <div class="chips hide" id="chips"></div>
+      <div class="stats" style="margin-top:12px"><div><b id="kS">0</b><span data-i="k_sessions"></span></div><div><b id="kB">0</b><span data-i="k_bins"></span></div><div><b id="kQ">0</b><span data-i="k_qty"></span></div><div class="adm-only"><b id="kU">0</b><span data-i="k_users"></span></div></div>
+      <div class="adm-only">
+        <button class="btn p" id="rpDl" style="width:100%" data-i="rep_dl"></button>
+        <div class="mut" style="margin-top:8px" data-i="rep_note"></div>
+      </div>
       <div class="msg" id="msg2"></div>
     </div>
-    <div class="card" id="sessCard">
-      <h2 data-i="sess_h"></h2>
-      <div id="sessList"></div>
+    <div class="card tw adm-only">
+      <h2 data-i="sum_h"></h2>
+      <table><thead><tr><th data-i="th_date"></th><th data-i="th_user"></th><th data-i="th_sessions"></th><th data-i="th_bins"></th><th>QTY</th></tr></thead><tbody id="sumT"></tbody></table>
     </div>
-    <div class="card tw">
-      <table><thead><tr><th>S.No</th><th>SKU</th><th>QTY</th><th>BIN</th><th data-i="th_user"></th><th data-i="th_onshelf"></th></tr></thead><tbody id="tb"></tbody></table>
-      <div id="empty" class="mut" style="padding:10px 0" data-i="no_data"></div>
-    </div>
+    <div class="card"><h2 data-i="sess_h"></h2><div id="sessList"></div></div>
   </div>
-</div>
 
-<div id="ov" class="ov">
-  <div id="reader"></div>
-  <div id="ovm" data-i="cam_hint"></div>
-  <button class="btn" id="ovx" data-i="close"></button>
-</div>
-
-<div id="sheet">
-  <div class="in">
-    <h3 id="cfT"></h3>
-    <input id="cfIn" autocomplete="off" autocapitalize="characters" style="width:100%">
-    <div id="cfW"></div>
-    <div class="btns">
-      <button class="btn" id="cfNo" data-i="cancel"></button>
-      <button class="btn g" id="cfOk" data-i="ok2"></button>
+  <!-- ===== USERS (admin) ===== -->
+  <div id="v3" class="hide">
+    <div class="card">
+      <div class="binb"><h2 style="margin:0" data-i="u_h"></h2><button class="btn p" id="uAdd" data-i="u_add"></button></div>
+      <div class="mut" style="margin-top:8px" data-i="role_help"></div>
+      <div class="msg" id="msg3"></div>
+      <div id="userList"></div>
     </div>
   </div>
 </div>
 
-<div id="pinov" class="ov">
-  <div class="pinbox">
-    <h2 data-i="pin_title"></h2>
-    <div class="row"><input id="pinIn" type="password" inputmode="numeric" data-ph="ph_pin" autocomplete="off"><button class="btn p" id="pinOk" data-i="open"></button></div>
-    <div class="msg err" id="pinMsg"></div>
-  </div>
-</div>
+<!-- camera -->
+<div id="ov" class="ov"><div id="reader"></div><div id="ovm"></div><button class="btn" id="ovx" data-i="close"></button></div>
+<!-- scan confirm -->
+<div id="sheet"><div class="in"><h3 id="cfT"></h3><input id="cfIn" autocomplete="off" autocapitalize="characters" style="width:100%"><div id="cfW"></div>
+  <div class="btns"><button class="btn" id="cfNo" data-i="cancel"></button><button class="btn g" id="cfOk" data-i="ok2"></button></div></div></div>
+<!-- generic modal -->
+<div id="modal"><div id="mBox"><h3 id="mT"></h3><div id="mB"></div><div id="mF"></div></div></div>
+<!-- login -->
+<div id="login"><div class="lbox">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1 data-i="login_h"></h1><div class="lang"><button data-l="en">English</button><button data-l="hi">हिन्दी</button></div></div>
+  <input id="lName" data-ph="ph_lname" autocomplete="username">
+  <input id="lPin" type="password" data-ph="ph_lpin" autocomplete="current-password">
+  <button class="btn p" id="lBtn" style="width:100%;margin-top:12px" data-i="login_btn"></button>
+  <div class="msg err" id="lMsg"></div>
+</div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const norm=s=>String(s||'').trim().toUpperCase();
-let bin='',items=[],saves=[],srv=[],online=false,qr=null,qrMode='',lastCode='',lastAt=0,pin='',poll=null;
-
-// ---- storage helpers ----
-const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rid=()=>Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);
+function el(tag,p,...kids){
+  const e=document.createElement(tag);
+  if(p)for(const k in p){const v=p[k];
+    if(k==='class')e.className=v;else if(k==='text')e.textContent=v;
+    else if(k.startsWith('on'))e[k]=v;else if(k==='value')e.value=v;
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}
+  kids.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(String(c)));});
+  return e;
+}
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let dev=ls.get('onshelf-dev');
-if(!dev){dev=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);ls.set('onshelf-dev',dev);}
-pin=ls.get('onshelf-pin')||'';
-let uname=ls.get('onshelf-user')||'';
-const ukey=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
+if(!dev){dev=rid()+rid();ls.set('onshelf-dev',dev);}
+const S={token:ls.get('onshelf-token')||'',user:null,tz:330};
+let bin='',items=[],qr=null,qrMode='',poll=null,mine=[],wsess=[],usersList=[],cf=null,openDet=new Set(),pend=null;
+const sel={pre:'today',chips:new Set()};
 
-// ---- language (English / हिन्दी) ----
+// ================= LANGUAGE =================
 const T={
-en:{tab_scan:'📱 Scan (Mobile)',tab_data:'💻 Data (Computer)',name_h:'Enter your name first',ph_name:'e.g. Ramesh',ok:'OK',
-name_note:'Your onshelf will go into a separate Excel under this name. Everyone should use their own name.',chg_name:'Change name',
-sess_on:'🟡 Your onshelf is running',complete:'🏁 Complete Onshelf — close task',step1:'Step 1 · Select / scan bin',ph_bin:'Scan or type bin number',
+en:{login_h:'Sign in',ph_lname:'Your name',ph_lpin:'PIN',login_btn:'Sign in',logout:'Logout',role_admin:'Admin',role_user:'User',
+tab_scan:'📱 Scan',tab_mywork:'📋 My work',tab_reports:'📊 Reports',tab_users:'👥 Users',
+sess_on:'🟡 Your onshelf is running',complete:'🏁 Complete Onshelf — close task',step1:'Step 1 · Select / scan bin',ph_bin:'Scan or type bin number',ok:'OK',
 cam_bin:'📷 Scan bin with camera',cur_bin:'Current BIN',chg_bin:'Change bin',step2:'Step 2 · Scan products',ph_sku:'Scan or type SKU / barcode',add:'Add',
-cam_sku:'📷 Scan product with camera',scanned:'Scanned',none_scanned:'No product scanned yet.',save:'✅ Bin Full — Save',
-st_bins:'Bins',st_rows:'Unique rows',st_qty:'Total QTY',dl_all:'⬇ Everyone’s Excel (user-wise sheets)',clr:'🗑 Clear this date’s data',
-note:'Below, every onshelf of every user has its own Excel file. The button above gives one file with a separate sheet for each onshelf (user + session).',
-sess_h:'Onshelf sessions (user-wise)',th_user:'User',th_onshelf:'Onshelf',no_data:'No saved data yet.',no_sess:'No onshelf yet.',
-cam_hint:'Hold the barcode inside the frame',close:'✕ Close',pin_title:'Enter PIN',ph_pin:'App PIN',open:'Open',cancel:'✕ Cancel',ok2:'✓ OK',
-cf_add:'Scanned code — check it and press OK',cf_edit:'Edit code',t_edit:'Edit code',
+cam_sku:'📷 Scan product with camera',scanned:'Scanned',none_scanned:'No product scanned yet.',save:'✅ Bin Full — Save',close:'✕ Close',cancel:'✕ Cancel',ok2:'✓ OK',
+cam_hint:'Hold the barcode inside the frame',cf_add:'Scanned code — check it and press OK',cf_edit:'Edit code',t_edit:'Edit code',
 dup_add:'⚠ This code is already in the list (qty {q}). Pressing OK adds 1 more.',dup_edit:'⚠ This code is already in the list (qty {q}). Both will be merged.',
 renamed:'✓ Code changed to {v}',added:'✓ {v} added',qty_now:'✓ {v} — qty {q}',
-c_name_chg:'The current bin has pending scan data. Changing the name will save this bin under the other name. Really change the name?',
 sess_info:'{b} bin(s) saved · {q} qty · started {t} (press Complete when all bins are done)',
 alert_pending:'The scan data for BIN {b} is not saved yet. First press “Bin Full — Save” (or remove it with Change bin), then complete the onshelf.',
 c_complete:'Complete this onshelf?\n{b} bin(s), {q} qty.\nThe task will close. After that, the next scan counts as a new onshelf.',
-complete_ok:'🏁 Onshelf completed. Download the Excel from the Data tab on the computer. The next scan will start a new onshelf.',
-complete_fail:'Could not complete: {e}',c_chg:'The scanned data will be lost. Change bin?',c_save:'Save data for BIN {b}? ({n} SKU)',
-saved2:'✅ BIN {b} saved. Scan the next bin or complete the onshelf.',save_fail:'Could not save: {e}',
+complete_ok:'🏁 Onshelf completed. The next scan will start a new onshelf.',complete_fail:'Could not complete: {e}',
+c_chg:'The scanned data will be lost. Change bin?',c_save:'Save data for BIN {b}? ({n} SKU)',saved2:'✅ BIN {b} saved. Scan the next bin or complete the onshelf.',save_fail:'Could not save: {e}',
+c_rm:'Remove this item?',
 cam_nolib:'Scanner did not load. Type the code or use a scanner gun.',cam_fail:'Camera did not open. Allow camera permission in the browser (HTTPS link needed).',
 code_found:'Code found — press OK or Cancel',next_prod:'Show the next product (first move the camera away from this code)',
-old_data:'Old data',old_short:'Old',s_open:'🟡 Running',s_done:'✅ Completed',sess_sub:'{b} bin · {r} rows · {q} qty · {t}',
-all_dates:'All dates',no_lib:'Excel library did not load. Check the internet.',no_dl:'No data to download.',dl_start:'Excel download started: {f}',
-c_clear:'Data for {d} will be deleted{o}. Did you download the Excel first? Clear it?',c_open:' (including {n} running onshelf)',
-cleared:'Data cleared.',del_t:'Delete only this onshelf',c_del:'Delete only this onshelf?\n{l}\n{b} bin(s), {q} qty.\nThis cannot be undone. Download its Excel first if you need it.',c_del_open:'\nThis onshelf is still running.',del_ok:'That onshelf was deleted.',del_fail:'Could not delete: {e}',clear_fail:'Could not clear: {e}',conn_fail:'Could not connect to the server: {e}',pin_wrong:'Wrong PIN',
-err_app_pin_missing:'APP_PIN is not set (add it in Vercel Environment Variables)',err_user_missing:'User name is missing',
-err_bin_or_items_missing:'Bin or items are missing',err_session_not_found:'This onshelf session was not found (it may have been cleared)',
-err_session_create_failed:'Could not create the session, please try again',err_bad_request:'Bad request'},
-hi:{tab_scan:'📱 स्कैन (मोबाइल)',tab_data:'💻 डेटा (कंप्यूटर)',name_h:'पहले अपना नाम डालें',ph_name:'जैसे: रमेश',ok:'OK',
-name_note:'इसी नाम से आपका ऑनशेल्फ अलग Excel में आएगा। हर व्यक्ति अपना अलग नाम रखे।',chg_name:'नाम बदलें',
-sess_on:'🟡 आपका ऑनशेल्फ चालू है',complete:'🏁 ऑनशेल्फ पूरा करें — टास्क बंद करें',step1:'स्टेप 1 · बिन चुनें / स्कैन करें',ph_bin:'बिन नंबर स्कैन करें या टाइप करें',
+preset_today:'Today',preset_yesterday:'Yesterday',preset_last7:'Last 7 days',preset_week:'This week (Mon–Sun)',preset_lastweek:'Last week',preset_month:'This month',preset_lastmonth:'Last month',preset_custom:'Custom dates',
+from:'From',to:'To',all_users:'All users',k_sessions:'Onshelf sessions',k_bins:'Bins',k_qty:'Total QTY',k_users:'Users',
+rep_dl:'⬇ Download report (Excel)',rep_note:'The report has Summary (user-wise and week-wise), Date-wise, User × Date, Sessions, Detail and one sheet for every user.',
+sum_h:'Date × user summary',th_date:'Date',th_user:'User',th_sessions:'Sessions',th_bins:'Bins',sess_h:'Onshelf sessions',no_sess:'No onshelf in this period.',
+s_open:'🟡 Running',s_done:'✅ Completed',s_auto:'⏰ Auto-closed',sess_sub:'{b} bin · {r} rows · {q} qty · {t}',
+t_det:'Details',t_xls:'Download Excel',t_close:'Close this running onshelf',t_del:'Delete this onshelf',
+bin_line:'BIN {b} · {t}',edited:'✎ edited',t_editbin:'Edit this bin',
+c_del:'Delete only this onshelf?\n{l}\n{b} bin(s), {q} qty.\nThis cannot be undone. Download its Excel first if you need it.',c_del_open:'\nThis onshelf is still running.',
+c_close:'Close this running onshelf of {u}?',del_ok:'That onshelf was deleted.',close_ok:'Onshelf closed.',
+m_edit_h:'Edit bin',lbl_bin:'BIN',lbl_sku:'SKU',lbl_qty:'QTY',add_item:'+ Add item',m_edit_note:'You can fix codes and quantities. Removing items needs an admin.',save_btn:'Save',edit_ok:'Saved.',
+rp_none:'No data to download.',dl_start:'Excel downloaded: {f}',
+u_h:'Users',u_add:'+ Add user',role_help:'Admin: manages users and sees all reports. User: scans and sees only their own work.',
+u_new:'New user',u_edit:'Edit user',u_del:'Delete',u_editb:'Edit',lbl_name:'Name',lbl_pin:'PIN (4–20 characters, no spaces)',lbl_pin_new:'New PIN (leave blank to keep the old one)',
+lbl_role:'Role',lbl_remove:'Can remove scanned items',lbl_active:'Active (can sign in)',pill_active:'Active',pill_off:'Disabled',pill_rm:'can remove items',
+last_login:'Last login {t}',never:'Never signed in',c_udel:'Delete user {n}? Their past data stays in reports. Their running onshelf will be closed.',u_saved:'Saved.',u_deleted:'User deleted.',
+loading:'Loading…',conn_fail:'Could not connect to the server: {e}',expired:'Please sign in again.',
+err_network:'No internet or server not reachable',err_unauthorized:'Please sign in again.',err_user_removed:'This user was removed by the admin.',err_user_disabled:'This user is disabled by the admin.',
+err_forbidden:'You are not allowed to do this.',err_bad_credentials:'Wrong name or PIN.',err_too_many_attempts:'Too many wrong attempts. Try again after 15 minutes.',
+err_bad_name:'Name must be 2–30 letters/numbers.',err_name_reserved:'This name is reserved.',err_bad_pin_format:'PIN must be 4–20 characters without spaces.',err_user_exists:'A user with this name already exists.',
+err_user_not_found:'User not found.',err_cannot_change_self:'You cannot do this on your own account.',err_no_open_session:'There is no running onshelf.',
+err_bin_or_items_missing:'Bin or items are missing.',err_not_allowed:'You are not allowed to remove items.',err_not_found:'Not found (it may have been deleted).',
+err_range_too_large:'The date range is too large.',err_bad_request:'Bad request.',err_server_error:'Server problem. Please try again.',err_in_progress:'Your previous save is still being processed. Wait a moment and tap Save again.',err_app_pin_missing:'APP_PIN is not set in Vercel Environment Variables.',err_session_create_failed:'Could not create the session, please try again.'},
+hi:{login_h:'लॉगिन करें',ph_lname:'आपका नाम',ph_lpin:'PIN',login_btn:'लॉगिन',logout:'लॉगआउट',role_admin:'एडमिन',role_user:'यूज़र',
+tab_scan:'📱 स्कैन',tab_mywork:'📋 मेरा काम',tab_reports:'📊 रिपोर्ट',tab_users:'👥 यूज़र',
+sess_on:'🟡 आपका ऑनशेल्फ चालू है',complete:'🏁 ऑनशेल्फ पूरा करें — टास्क बंद करें',step1:'स्टेप 1 · बिन चुनें / स्कैन करें',ph_bin:'बिन नंबर स्कैन करें या टाइप करें',ok:'OK',
 cam_bin:'📷 कैमरे से बिन स्कैन करें',cur_bin:'मौजूदा बिन',chg_bin:'बिन बदलें',step2:'स्टेप 2 · प्रोडक्ट स्कैन करें',ph_sku:'SKU / बारकोड स्कैन करें या टाइप करें',add:'जोड़ें',
-cam_sku:'📷 कैमरे से प्रोडक्ट स्कैन करें',scanned:'स्कैन किए',none_scanned:'अभी कोई प्रोडक्ट स्कैन नहीं हुआ।',save:'✅ बिन फुल — सेव करें',
-st_bins:'बिन',st_rows:'यूनिक रो',st_qty:'कुल QTY',dl_all:'⬇ सबकी Excel (यूज़र-वार शीट)',clr:'🗑 इस तारीख का डेटा हटाएं',
-note:'नीचे हर यूज़र के हर ऑनशेल्फ की अलग Excel फाइल है। ऊपर वाला बटन एक फाइल देता है जिसमें हर ऑनशेल्फ (यूज़र + सेशन) की अलग शीट होती है।',
-sess_h:'ऑनशेल्फ सेशन (यूज़र-वार)',th_user:'यूज़र',th_onshelf:'ऑनशेल्फ',no_data:'अभी तक कोई सेव किया हुआ डेटा नहीं है।',no_sess:'अभी तक कोई ऑनशेल्फ नहीं हुआ।',
-cam_hint:'बारकोड को फ्रेम के अंदर रखें',close:'✕ बंद करें',pin_title:'PIN डालें',ph_pin:'ऐप PIN',open:'खोलें',cancel:'✕ रद्द करें',ok2:'✓ OK',
-cf_add:'स्कैन किया कोड — जाँचकर OK दबाएं',cf_edit:'कोड एडिट करें',t_edit:'कोड एडिट करें',
+cam_sku:'📷 कैमरे से प्रोडक्ट स्कैन करें',scanned:'स्कैन किए',none_scanned:'अभी कोई प्रोडक्ट स्कैन नहीं हुआ।',save:'✅ बिन फुल — सेव करें',close:'✕ बंद करें',cancel:'✕ रद्द करें',ok2:'✓ OK',
+cam_hint:'बारकोड को फ्रेम के अंदर रखें',cf_add:'स्कैन किया कोड — जाँचकर OK दबाएं',cf_edit:'कोड एडिट करें',t_edit:'कोड एडिट करें',
 dup_add:'⚠ यह कोड लिस्ट में पहले से है (qty {q})। OK दबाने पर qty +1 होगी।',dup_edit:'⚠ यह कोड लिस्ट में पहले से है (qty {q})। दोनों मर्ज हो जाएंगे।',
 renamed:'✓ कोड बदलकर {v} हो गया',added:'✓ {v} जुड़ गया',qty_now:'✓ {v} — qty {q}',
-c_name_chg:'अभी की बिन का स्कैन डेटा बाकी है। नाम बदलने से यह बिन दूसरे नाम से सेव होगी। पक्का नाम बदलें?',
 sess_info:'{b} बिन सेव · {q} qty · शुरू {t} (सारी बिन हो जाएं तब पूरा करें दबाएं)',
 alert_pending:'बिन {b} का स्कैन डेटा अभी सेव नहीं हुआ। पहले “बिन फुल — सेव करें” दबाएं (या बिन बदलें से हटा दें), फिर ऑनशेल्फ पूरा करें।',
 c_complete:'ऑनशेल्फ पूरा करें?\n{b} बिन, {q} qty।\nटास्क बंद हो जाएगा। उसके बाद अगला स्कैन नया ऑनशेल्फ माना जाएगा।',
-complete_ok:'🏁 ऑनशेल्फ पूरा हो गया। Excel कंप्यूटर के डेटा टैब से डाउनलोड करें। अगला स्कैन नया ऑनशेल्फ होगा।',
-complete_fail:'पूरा नहीं हुआ: {e}',c_chg:'स्कैन किया हुआ डेटा हट जाएगा। बिन बदलें?',c_save:'बिन {b} का डेटा सेव करें? ({n} SKU)',
-saved2:'✅ बिन {b} सेव हो गई। अगली बिन स्कैन करें या ऑनशेल्फ पूरा करें।',save_fail:'सेव नहीं हुआ: {e}',
+complete_ok:'🏁 ऑनशेल्फ पूरा हो गया। अगला स्कैन नया ऑनशेल्फ होगा।',complete_fail:'पूरा नहीं हुआ: {e}',
+c_chg:'स्कैन किया हुआ डेटा हट जाएगा। बिन बदलें?',c_save:'बिन {b} का डेटा सेव करें? ({n} SKU)',saved2:'✅ बिन {b} सेव हो गई। अगली बिन स्कैन करें या ऑनशेल्फ पूरा करें।',save_fail:'सेव नहीं हुआ: {e}',
+c_rm:'यह आइटम हटाएं?',
 cam_nolib:'स्कैनर लोड नहीं हुआ। कोड टाइप करें या स्कैनर गन से डालें।',cam_fail:'कैमरा नहीं खुला। ब्राउज़र में कैमरा की अनुमति दें (HTTPS लिंक चाहिए)।',
 code_found:'कोड मिल गया — OK या रद्द करें दबाएं',next_prod:'अगला प्रोडक्ट दिखाएं (पहले कैमरा इस कोड से हटाएं)',
-old_data:'पुराना डेटा',old_short:'पुराना',s_open:'🟡 चालू',s_done:'✅ पूरा',sess_sub:'{b} बिन · {r} रो · {q} qty · {t}',
-all_dates:'सभी तारीखें',no_lib:'Excel लाइब्रेरी लोड नहीं हुई। इंटरनेट जांचें।',no_dl:'डाउनलोड के लिए डेटा नहीं है।',dl_start:'Excel डाउनलोड शुरू: {f}',
-c_clear:'{d} का सेव किया हुआ डेटा हट जाएगा{o}। क्या आपने पहले Excel डाउनलोड कर ली? पक्का हटाएं?',c_open:' ({n} चालू ऑनशेल्फ भी)',
-cleared:'डेटा हट गया।',del_t:'सिर्फ यह ऑनशेल्फ हटाएं',c_del:'सिर्फ यह ऑनशेल्फ हटाएं?\n{l}\n{b} बिन, {q} qty।\nयह वापस नहीं आएगा। ज़रूरत हो तो पहले इसकी Excel डाउनलोड कर लें।',c_del_open:'\nयह ऑनशेल्फ अभी चालू है।',del_ok:'वह ऑनशेल्फ हट गया।',del_fail:'हटाया नहीं जा सका: {e}',clear_fail:'हटाया नहीं जा सका: {e}',conn_fail:'सर्वर से कनेक्ट नहीं हो पाया: {e}',pin_wrong:'PIN गलत है',
-err_app_pin_missing:'APP_PIN सेट नहीं है (Vercel Environment Variables में जोड़ें)',err_user_missing:'यूज़र का नाम नहीं है',
-err_bin_or_items_missing:'बिन या आइटम नहीं हैं',err_session_not_found:'यह ऑनशेल्फ सेशन नहीं मिला (शायद हट गया)',
-err_session_create_failed:'सेशन नहीं बन पाया, दोबारा कोशिश करें',err_bad_request:'गलत अनुरोध'}
+preset_today:'आज',preset_yesterday:'कल',preset_last7:'पिछले 7 दिन',preset_week:'इस हफ्ते (सोम–रवि)',preset_lastweek:'पिछला हफ्ता',preset_month:'इस महीने',preset_lastmonth:'पिछला महीना',preset_custom:'अपनी तारीखें',
+from:'से',to:'तक',all_users:'सभी यूज़र',k_sessions:'ऑनशेल्फ सेशन',k_bins:'बिन',k_qty:'कुल QTY',k_users:'यूज़र',
+rep_dl:'⬇ रिपोर्ट डाउनलोड करें (Excel)',rep_note:'रिपोर्ट में Summary (यूज़र-वार और हफ्ते-वार), तारीख-वार, यूज़र × तारीख, सेशन, डिटेल और हर यूज़र की अलग शीट होती है।',
+sum_h:'तारीख × यूज़र सारांश',th_date:'तारीख',th_user:'यूज़र',th_sessions:'सेशन',th_bins:'बिन',sess_h:'ऑनशेल्फ सेशन',no_sess:'इस अवधि में कोई ऑनशेल्फ नहीं।',
+s_open:'🟡 चालू',s_done:'✅ पूरा',s_auto:'⏰ अपने-आप बंद',sess_sub:'{b} बिन · {r} रो · {q} qty · {t}',
+t_det:'विवरण',t_xls:'Excel डाउनलोड करें',t_close:'यह चालू ऑनशेल्फ बंद करें',t_del:'यह ऑनशेल्फ हटाएं',
+bin_line:'बिन {b} · {t}',edited:'✎ एडिट हुआ',t_editbin:'यह बिन एडिट करें',
+c_del:'सिर्फ यह ऑनशेल्फ हटाएं?\n{l}\n{b} बिन, {q} qty।\nयह वापस नहीं आएगा। ज़रूरत हो तो पहले इसकी Excel डाउनलोड कर लें।',c_del_open:'\nयह ऑनशेल्फ अभी चालू है।',
+c_close:'{u} का यह चालू ऑनशेल्फ बंद करें?',del_ok:'वह ऑनशेल्फ हट गया।',close_ok:'ऑनशेल्फ बंद हो गया।',
+m_edit_h:'बिन एडिट करें',lbl_bin:'बिन',lbl_sku:'SKU',lbl_qty:'QTY',add_item:'+ आइटम जोड़ें',m_edit_note:'आप कोड और मात्रा ठीक कर सकते हैं। आइटम हटाने के लिए एडमिन चाहिए।',save_btn:'सेव करें',edit_ok:'सेव हो गया।',
+rp_none:'डाउनलोड के लिए डेटा नहीं है।',dl_start:'Excel डाउनलोड हुई: {f}',
+u_h:'यूज़र',u_add:'+ यूज़र जोड़ें',role_help:'एडमिन: यूज़र संभालता है और सारी रिपोर्ट देखता है। यूज़र: सिर्फ स्कैन करता है और अपना काम देखता है।',
+u_new:'नया यूज़र',u_edit:'यूज़र एडिट करें',u_del:'हटाएं',u_editb:'एडिट',lbl_name:'नाम',lbl_pin:'PIN (4–20 अक्षर, बिना space)',lbl_pin_new:'नया PIN (पुराना रखना हो तो खाली छोड़ें)',
+lbl_role:'भूमिका',lbl_remove:'स्कैन किए आइटम हटा सकता है',lbl_active:'चालू (लॉगिन कर सकता है)',pill_active:'चालू',pill_off:'बंद',pill_rm:'आइटम हटा सकता है',
+last_login:'आखिरी लॉगिन {t}',never:'कभी लॉगिन नहीं किया',c_udel:'यूज़र {n} हटाएं? उनका पुराना डेटा रिपोर्ट में रहेगा। उनका चालू ऑनशेल्फ बंद हो जाएगा।',u_saved:'सेव हो गया।',u_deleted:'यूज़र हट गया।',
+loading:'लोड हो रहा है…',conn_fail:'सर्वर से कनेक्ट नहीं हो पाया: {e}',expired:'कृपया दोबारा लॉगिन करें।',
+err_network:'इंटरनेट या सर्वर नहीं मिल रहा',err_unauthorized:'कृपया दोबारा लॉगिन करें।',err_user_removed:'इस यूज़र को एडमिन ने हटा दिया है।',err_user_disabled:'इस यूज़र को एडमिन ने बंद कर दिया है।',
+err_forbidden:'आपको यह करने की अनुमति नहीं है।',err_bad_credentials:'नाम या PIN गलत है।',err_too_many_attempts:'बहुत बार गलत कोशिश हुई। 15 मिनट बाद फिर कोशिश करें।',
+err_bad_name:'नाम 2–30 अक्षर/अंक का होना चाहिए।',err_name_reserved:'यह नाम सुरक्षित है।',err_bad_pin_format:'PIN 4–20 अक्षर का हो, बिना space।',err_user_exists:'इस नाम का यूज़र पहले से है।',
+err_user_not_found:'यूज़र नहीं मिला।',err_cannot_change_self:'अपने खाते पर यह नहीं कर सकते।',err_no_open_session:'कोई ऑनशेल्फ चालू नहीं है।',
+err_bin_or_items_missing:'बिन या आइटम नहीं हैं।',err_not_allowed:'आपको आइटम हटाने की अनुमति नहीं है।',err_not_found:'नहीं मिला (शायद हट गया)।',
+err_range_too_large:'तारीखों की सीमा बहुत बड़ी है।',err_bad_request:'गलत अनुरोध।',err_server_error:'सर्वर में समस्या है। दोबारा कोशिश करें।',err_in_progress:'आपका पिछला सेव अभी चल रहा है। थोड़ा रुककर फिर सेव दबाएं।',err_app_pin_missing:'Vercel Environment Variables में APP_PIN सेट नहीं है।',err_session_create_failed:'सेशन नहीं बन पाया, दोबारा कोशिश करें।'}
 };
 let lang=ls.get('onshelf-lang')||((navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en');
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.en[k]||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;};
-const errText=c=>(c&&T.en['err_'+c])?t('err_'+c):c;
+const errText=c=>(c&&T.en['err_'+c])?t('err_'+c):(c||'');
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
-  $('lEn').classList.toggle('on',lang==='en');$('lHi').classList.toggle('on',lang==='hi');
-  say('');sayTop('');render();renderData();
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  setTabs();fillPre();
+  if(S.user){$('whoRole').textContent=t(S.user.role==='admin'?'role_admin':'role_user');}
+  say('');sayTop('');$('msg2').textContent='';$('msg3').textContent='';render();
   if(cf){$('cfT').textContent=t(cf.mode==='edit'?'cf_edit':'cf_add');cfWarn();}
+  if(S.user){renderSessBar();renderWork();renderUsers();}
 }
-function setLang(l){lang=l;ls.set('onshelf-lang',l);applyLang();}
-$('lEn').onclick=()=>setLang('en');$('lHi').onclick=()=>setLang('hi');
-function sayTop(m,c){const e=$('msgTop');e.textContent=m;e.className='msg '+(c||'');}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;ls.set('onshelf-lang',lang);applyLang();});
 
-// ---- API ----
+// ================= DATES (server timezone) =================
+const pad=n=>String(n).padStart(2,'0');
+const shift=ts=>new Date(ts+S.tz*60000);
+const dkey=ts=>{const d=shift(ts);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const hm=ts=>{const d=shift(ts);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const fd=k=>k.split('-').reverse().join('-');
+const today=()=>dkey(Date.now());
+function addDays(k,n){const [y,m,d]=k.split('-').map(Number);const x=new Date(Date.UTC(y,m-1,d+n));return x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate());}
+function mondayOf(k){const [y,m,d]=k.split('-').map(Number);const wd=(new Date(Date.UTC(y,m-1,d)).getUTCDay()+6)%7;return addDays(k,-wd);}
+function monthRange(k,off){const [y,m]=k.split('-').map(Number);const a=new Date(Date.UTC(y,m-1+off,1)),b=new Date(Date.UTC(y,m+off,0));
+  const f=x=>x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate());return [f(a),f(b)];}
+function rangeFor(p){
+  const td=today();
+  if(p==='today')return [td,td];if(p==='yesterday'){const y=addDays(td,-1);return [y,y];}
+  if(p==='last7')return [addDays(td,-6),td];
+  if(p==='week'){const m=mondayOf(td);return [m,addDays(m,6)];}
+  if(p==='lastweek'){const m=addDays(mondayOf(td),-7);return [m,addDays(m,6)];}
+  if(p==='month')return monthRange(td,0);if(p==='lastmonth')return monthRange(td,-1);
+  const f=$('dFrom').value||td,e=$('dTo').value||f;return f<=e?[f,e]:[e,f];
+}
+const safeName=x=>String(x||'').replace(/[^\p{L}\p{M}\p{N}]+/gu,'_').replace(/^_+|_+$/g,'')||'user';
+
+// ================= API =================
 async function api(method,url,body){
-  const r=await fetch(url,{method,headers:{'Content-Type':'application/json','x-pin':pin},body:body?JSON.stringify(body):undefined});
+  let r;
+  try{r=await fetch(url,{method,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})},body:body?JSON.stringify(body):undefined});}
+  catch(e){const x=new Error(t('err_network'));x.net=true;throw x;}
   const j=await r.json().catch(()=>({}));
-  if(r.status===401){showPin(t('pin_wrong'));throw new Error('BADPIN');}
-  if(!r.ok)throw new Error(errText(j.error)||('HTTP '+r.status));
+  if(r.status===401&&S.token&&['unauthorized','user_removed','user_disabled'].includes(j.error)){doLogout(j.error);const x=new Error('AUTH');x.auth=true;throw x;}
+  if(!r.ok){const x=new Error(errText(j.error)||('HTTP '+r.status));x.code=j.error;throw x;}
   return j;
 }
-
-// ---- draft (phone + server backup; refresh par bacha rehta hai) ----
-let dT=null,dBusy=false;
-function saveDraft(){
-  ls.set('onshelf-draft',JSON.stringify({bin,items}));
-  clearTimeout(dT);dT=setTimeout(pushDraft,700);
+async function apiRetry(method,url,body){
+  let last;
+  for(let i=0;i<3;i++){try{return await api(method,url,body);}catch(e){if(!e.net&&e.code!=='in_progress')throw e;last=e;await sleep(800*(i+1));}}
+  throw last;
 }
-async function pushDraft(){
-  if(!online)return;
-  if(dBusy){dT=setTimeout(pushDraft,700);return;}
-  dBusy=true;
-  try{await api('POST','/api/draft',{dev,bin,items});}catch(e){}
-  dBusy=false;
+async function download(url,fn){
+  let r;
+  try{r=await fetch(url,{headers:{Authorization:'Bearer '+S.token}});}catch(e){throw new Error(t('err_network'));}
+  if(!r.ok){const j=await r.json().catch(()=>({}));if(r.status===401&&['unauthorized','user_removed','user_disabled'].includes(j.error)){doLogout(j.error);throw new Error('AUTH');}throw new Error(errText(j.error)||('HTTP '+r.status));}
+  const blob=await r.blob();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
-function loadDraft(){try{const d=JSON.parse(ls.get('onshelf-draft')||'null');if(d&&d.items&&d.items.length){bin=d.bin||'';items=d.items}}catch(e){}}
 
-// ---- UI helpers ----
-function say(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'');}
-function tab(n){$('v1').classList.toggle('hide',n!==1);$('v2').classList.toggle('hide',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);}
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>{tab(2);if(online)refresh();};
-if(window.innerWidth>=900)tab(2);
-function banner(t){const b=$('ban');if(t){b.textContent=t;b.classList.remove('hide')}else b.classList.add('hide');}
+// ================= LOGIN / SHELL =================
+function say(m,c){const e=$('msg');e.textContent=m||'';e.className='msg '+(c||'');}
+function sayTop(m,c){const e=$('msgTop');e.textContent=m||'';e.className='msg '+(c||'');}
+function banner(m){const b=$('ban');if(m){b.textContent=m;b.classList.remove('hide')}else b.classList.add('hide');}
+function showLogin(msg){
+  $('login').classList.add('on');$('topbar').classList.add('hide');$('tabs').classList.add('hide');
+  ['v1','v2','v3'].forEach(i=>$(i).classList.add('hide'));
+  $('lMsg').textContent=msg||'';$('lPin').value='';setTimeout(()=>$('lName').focus(),50);
+}
+async function doLogin(){
+  const name=$('lName').value.trim(),pin=$('lPin').value;
+  if(!name||!pin)return;
+  $('lBtn').disabled=true;$('lMsg').textContent='';
+  try{
+    const r=await api('POST','/api/auth',{action:'login',name,pin});
+    S.token=r.token;ls.set('onshelf-token',r.token);$('lName').value='';
+    enterApp(r.user,r.tz);
+  }catch(e){$('lMsg').textContent=e.message;}
+  $('lBtn').disabled=false;
+}
+$('lBtn').onclick=doLogin;
+$('lPin').onkeydown=e=>{if(e.key==='Enter')doLogin()};$('lName').onkeydown=e=>{if(e.key==='Enter')$('lPin').focus()};
+function doLogout(code){
+  flushDraft(true);
+  S.token='';S.user=null;ls.del('onshelf-token');clearInterval(poll);
+  bin='';items=[];mine=[];wsess=[];usersList=[];cf=null;$('sheet').classList.remove('on');$('modal').classList.remove('on');closeCam();
+  showLogin(code?errText(code):'');
+}
+$('logout').onclick=()=>doLogout();
+function setTabs(){
+  if(!S.user)return;
+  const adm=S.user.role==='admin';
+  $('t2').textContent=t(adm?'tab_reports':'tab_mywork');
+  $('t3').classList.toggle('hide',!adm);
+  document.querySelectorAll('.adm-only').forEach(e=>e.classList.toggle('hide',!adm));
+}
+function tab(n){
+  ['v1','v2','v3'].forEach((id,i)=>$(id).classList.toggle('hide',i+1!==n));
+  ['t1','t2','t3'].forEach((id,i)=>$(id).classList.toggle('on',i+1===n));
+  if(n===2)loadWork();if(n===3)loadUsers();if(n===1)loadMine();
+}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
 
+async function enterApp(user,tz){
+  S.user=user;S.tz=tz||330;
+  $('login').classList.remove('on');$('topbar').classList.remove('hide');$('tabs').classList.remove('hide');
+  $('whoName').textContent=user.name;
+  loadDraft();setTabs();
+  const pre=$('pre');sel.pre='today';sel.chips=new Set();
+  applyLang();tab(1);
+  if(!bin&&!items.length)restoreServerDraft();
+  clearInterval(poll);
+  poll=setInterval(()=>{if(S.user&&S.user.role==='admin'&&!document.hidden&&!$('v2').classList.contains('hide'))loadWork();},60000);
+}
+async function boot(){
+  applyLang();
+  if(!S.token){showLogin();return;}
+  try{const r=await api('GET','/api/auth');enterApp(r.user,r.tz);}
+  catch(e){if(e.auth)return;if(e.net){showLogin(e.message);}else showLogin(e.message);}
+}
+
+// ================= DRAFT (per user, phone + throttled server backup) =================
+const dkeyLs=()=>'onshelf-draft:'+(S.user?S.user.lname:'');
+let dirty=false,dT=null;
+function saveDraft(){ls.set(dkeyLs(),JSON.stringify({bin,items}));dirty=true;if(!dT)dT=setTimeout(()=>{dT=null;flushDraft();},120000);}
+async function flushDraft(keep){
+  if(!dirty||!S.user||!S.token)return;
+  dirty=false;clearTimeout(dT);dT=null;
+  try{await fetch('/api/work',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.token},body:JSON.stringify({action:'draft',dev,bin,items})});}catch(e){dirty=true;}
+}
+function loadDraft(){bin='';items=[];try{const d=JSON.parse(ls.get(dkeyLs())||'null');if(d&&Array.isArray(d.items)){bin=d.bin||'';items=d.items;}}catch(e){}}
+async function restoreServerDraft(){
+  try{const d=await api('GET','/api/work?dev='+encodeURIComponent(dev));
+    if(d&&d.bin&&!bin&&!items.length){bin=d.bin;items=(d.items||[]).map(i=>({sku:i.sku,qty:i.qty}));ls.set(dkeyLs(),JSON.stringify({bin,items}));render();}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDraft();});
+window.addEventListener('pagehide',()=>flushDraft());
+
+// ================= SCAN =================
+const canRm=()=>!!(S.user&&S.user.canRemove);
 function render(){
   const has=!!bin;
-  $('nameCard').classList.toggle('hide',!!uname);
-  $('uBar').classList.toggle('hide',!uname);$('uName').textContent=uname;
-  $('binCard').classList.toggle('hide',has||!uname);
-  $('work').classList.toggle('hide',!has||!uname);
-  renderSessBar();
+  $('binCard').classList.toggle('hide',has);$('work').classList.toggle('hide',!has);
   $('binName').textContent=bin;
-  $('cnt').textContent=items.length;
-  $('tq').textContent=items.reduce((a,b)=>a+b.qty,0);
-  $('save').disabled=!items.length||!online;
+  $('cnt').textContent=items.length;$('tq').textContent=items.reduce((a,b)=>a+b.qty,0);
+  $('save').disabled=!items.length;
   const L=$('list');L.innerHTML='';
-  if(!items.length){L.innerHTML='<div class="mut"></div>';L.firstChild.textContent=t('none_scanned');return;}
+  if(!items.length){L.append(el('div',{class:'mut',text:t('none_scanned')}));return;}
   items.slice().reverse().forEach(it=>{
-    const d=document.createElement('div');d.className='item';
-    const s=document.createElement('div');s.className='s';s.textContent=it.sku;
-    const q=document.createElement('div');q.className='q';
-    const m=document.createElement('button');m.textContent='−';
-    const n=document.createElement('span');n.textContent=it.qty;
-    const p=document.createElement('button');p.textContent='+';
-    const ed=document.createElement('button');ed.textContent='✏';ed.className='ed';ed.title=t('t_edit');ed.onclick=()=>openConfirm(it.sku,'edit');
-    s.onclick=()=>openConfirm(it.sku,'edit');
-    const x=document.createElement('button');x.textContent='✕';
-    m.onclick=()=>{it.qty=Math.max(1,it.qty-1);saveDraft();render()};
-    p.onclick=()=>{it.qty++;saveDraft();render()};
-    x.onclick=()=>{items=items.filter(i=>i!==it);saveDraft();render()};
-    q.append(ed,m,n,p,x);d.append(s,q);L.append(d);
+    const kids=[el('button',{text:'✏',title:t('t_edit'),onclick:()=>openConfirm(it.sku,'edit')}),
+      el('button',{text:'−',onclick:()=>{it.qty=Math.max(1,it.qty-1);saveDraft();render()}}),
+      el('span',{text:it.qty}),
+      el('button',{text:'+',onclick:()=>{it.qty++;saveDraft();render()}})];
+    if(canRm())kids.push(el('button',{text:'✕',onclick:()=>{if(!confirm(t('c_rm')))return;items=items.filter(i=>i!==it);saveDraft();render()}}));
+    L.append(el('div',{class:'item'},el('div',{class:'s',text:it.sku,onclick:()=>openConfirm(it.sku,'edit')}),el('div',{class:'q'},kids)));
   });
 }
-
-// ---- user naam ----
-function setName(v){v=String(v||'').trim().replace(/\s+/g,' ').slice(0,40);if(!v)return;uname=v;ls.set('onshelf-user',v);$('nameIn').value='';bin='';items=[];saveDraft();say('');render();}
-$('nameOk').onclick=()=>setName($('nameIn').value);
-$('nameIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();setName(e.target.value);}};
-$('uChg').onclick=()=>{
-  if(items.length&&!confirm(t('c_name_chg')))return;
-  uname='';ls.set('onshelf-user','');bin='';items=[];saveDraft();render();
-};
-
-// ---- onshelf session (task) ----
-function mySession(){const k=ukey(uname);return k?buildSessions().find(x=>x.uk===k&&x.status==='open'):null;}
-function hm(ts){const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes());}
-function renderSessBar(){
-  const s=uname?mySession():null;
-  $('sessBar').classList.toggle('hide',!s);
-  if(s)$('sessInfo').textContent=t('sess_info',{b:s.bins,q:s.qty,t:hm(s.ts)});
-}
-$('complete').onclick=async()=>{
-  const s=mySession();if(!s||!online)return;
-  if(bin||items.length){alert(t('alert_pending',{b:bin||''}));return;}
-  if(!confirm(t('c_complete',{b:s.bins,q:s.qty})))return;
-  $('complete').disabled=true;
-  try{
-    await api('POST','/api/sessions',{action:'complete',id:s.id});
-    await refresh();
-    sayTop(t('complete_ok'),'ok');
-  }catch(e){sayTop(t('complete_fail',{e:e.message}),'err');}
-  $('complete').disabled=false;
-};
-
-// ---- bin & sku ----
 function setBin(v){v=norm(v);if(!v)return;bin=v;$('binIn').value='';saveDraft();render();say('');sayTop('');setTimeout(()=>$('skuIn').focus(),50);}
 function addSku(v){
-  v=norm(v);if(!v)return false;
+  v=norm(v);if(!v)return;
   const f=items.find(i=>i.sku===v);
   if(f){f.qty++;say(t('qty_now',{v,q:f.qty}),'ok');}else{items.push({sku:v,qty:1});say(t('added',{v}),'ok');}
-  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
-  saveDraft();render();return true;
+  saveDraft();render();
 }
 $('binOk').onclick=()=>setBin($('binIn').value);
 $('binIn').onkeydown=e=>{if(e.key==='Enter')setBin(e.target.value)};
-function submitSku(){
-  const v=norm($('skuIn').value);if(!v)return;
-  $('skuIn').value='';
-  openConfirm(v,'add',()=>{$('skuIn').focus()});
-}
-$('skuOk').onclick=submitSku;
-$('skuIn').onkeydown=e=>{if(e.key==='Enter')submitSku();};
+function submitSku(){const v=norm($('skuIn').value);if(!v)return;$('skuIn').value='';openConfirm(v,'add',()=>{$('skuIn').focus()});}
+$('skuOk').onclick=submitSku;$('skuIn').onkeydown=e=>{if(e.key==='Enter')submitSku();};
+$('binChg').onclick=()=>{if(items.length&&!confirm(t('c_chg')))return;bin='';items=[];saveDraft();render();};
 
-// ---- beep + confirm (har scan par OK) ----
 let actx=null;
 function unlockAudio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}}
 document.addEventListener('pointerdown',unlockAudio);
@@ -393,19 +468,14 @@ function beep(){
   try{unlockAudio();if(actx){const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=1000;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.18);}}catch(e){}
   try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
 }
-let cf=null;
 function openConfirm(code,mode,done){
   cf={mode,orig:norm(code),done};
   if(mode==='add')beep();
-  $('cfT').textContent=t(mode==='edit'?'cf_edit':'cf_add');
-  $('cfIn').value=norm(code);
-  cfWarn();
-  $('sheet').classList.add('on');
-  setTimeout(()=>$('cfOk').focus(),30);
+  $('cfT').textContent=t(mode==='edit'?'cf_edit':'cf_add');$('cfIn').value=norm(code);cfWarn();
+  $('sheet').classList.add('on');setTimeout(()=>$('cfOk').focus(),30);
 }
 function cfWarn(){
-  if(!cf)return;
-  const v=norm($('cfIn').value);
+  if(!cf)return;const v=norm($('cfIn').value);
   const f=items.find(i=>i.sku===v&&!(cf.mode==='edit'&&v===cf.orig));
   $('cfW').textContent=f?t(cf.mode==='edit'?'dup_edit':'dup_add',{q:f.qty}):'';
 }
@@ -421,34 +491,16 @@ function cfClose(ok){
   if(ok){const v=norm($('cfIn').value);if(v){if(c.mode==='add')addSku(v);else renameSku(c.orig,v);}}
   if(c.done)c.done(ok);
 }
-$('cfOk').onclick=()=>cfClose(true);
-$('cfNo').onclick=()=>cfClose(false);
-$('cfIn').oninput=cfWarn;
-$('cfIn').onkeydown=e=>{if(e.key==='Enter')cfClose(true);if(e.key==='Escape')cfClose(false);};
-$('binChg').onclick=()=>{if(items.length&&!confirm(t('c_chg')))return;bin='';items=[];saveDraft();render();};
+$('cfOk').onclick=()=>cfClose(true);$('cfNo').onclick=()=>cfClose(false);
+$('cfIn').oninput=cfWarn;$('cfIn').onkeydown=e=>{if(e.key==='Enter')cfClose(true);if(e.key==='Escape')cfClose(false);};
 
-// ---- save ----
-$('save').onclick=async()=>{
-  if(!online||!items.length)return;
-  if(!uname){render();return;}
-  if(!confirm(t('c_save',{b:bin,n:items.length})))return;
-  $('save').disabled=true;
-  try{
-    await api('POST','/api/saves',{bin,user:uname,items:items.map(i=>({sku:i.sku,qty:i.qty})),by:dev});
-    const b=bin;bin='';items=[];saveDraft();say('');sayTop(t('saved2',{b}),'ok');
-    await refresh();render();
-  }catch(e){say(t('save_fail',{e:e.message}),'err');render();}
-};
-
-// ---- camera ----
+// camera
 let camBusy=false,blockCode='',miss=0;
 async function openCam(mode){
   unlockAudio();qrMode=mode;camBusy=false;blockCode='';miss=0;$('ov').classList.add('on');$('ovm').textContent=t('cam_hint');
   if(typeof Html5Qrcode==='undefined'){$('ovm').textContent=t('cam_nolib');return;}
-  try{
-    qr=new Html5Qrcode('reader');
-    await qr.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:160}},onCode,onMiss);
-  }catch(e){$('ovm').textContent=t('cam_fail');}
+  try{qr=new Html5Qrcode('reader');await qr.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:160}},onCode,onMiss);}
+  catch(e){$('ovm').textContent=t('cam_fail');}
 }
 async function closeCam(){
   $('ov').classList.remove('on');
@@ -463,185 +515,238 @@ function onCode(txt){
   if(qrMode==='bin'){beep();setBin(txt);closeCam();return;}
   try{qr.pause(true)}catch(e){}
   $('ovm').textContent=t('code_found');
-  openConfirm(txt,'add',()=>{
-    blockCode=txt;miss=0;camBusy=false;
-    $('ovm').textContent=t('next_prod');
-    try{if(qr)qr.resume()}catch(e){}
-  });
+  openConfirm(txt,'add',()=>{blockCode=txt;miss=0;camBusy=false;$('ovm').textContent=t('next_prod');try{if(qr)qr.resume()}catch(e){}});
 }
-$('binCam').onclick=()=>openCam('bin');
-$('skuCam').onclick=()=>openCam('sku');
-$('ovx').onclick=closeCam;
+$('binCam').onclick=()=>openCam('bin');$('skuCam').onclick=()=>openCam('sku');$('ovx').onclick=closeCam;
 
-// ---- data (date-wise -> user-wise onshelf sessions) ----
-let selDate='';
-const pad=n=>String(n).padStart(2,'0');
-const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const fd=d=>d.split('-').reverse().join('-');
-const safe=x=>String(x||'').replace(/[^A-Za-z0-9\u0900-\u097F]+/g,'_').replace(/^_+|_+$/g,'')||'user';
-
-// saves + server sessions -> har onshelf session ek object
-function buildSessions(){
-  const m=new Map();
-  srv.forEach(x=>m.set(x.id,{...x,saves:[]}));
-  saves.forEach(sv=>{
-    const id=sv.sid||('legacy-'+dkey(sv.ts));
-    if(!m.has(id))m.set(id,{id,user:sv.user||'',uk:'legacy',ts:sv.ts,end:null,status:'closed',legacy:true,saves:[]});
-    m.get(id).saves.push(sv);
-  });
-  const list=[...m.values()].filter(x=>x.saves.length);
-  list.forEach(x=>{
-    if(x.legacy)x.ts=Math.min(...x.saves.map(v=>v.ts));
-    x.date=dkey(x.ts);
-    const mm=new Map();
-    x.saves.slice().sort((a,b)=>a.ts-b.ts).forEach(sv=>(sv.items||[]).forEach(i=>{
-      const k=sv.bin+'\u0001'+i.sku;
-      if(mm.has(k))mm.get(k).qty+=i.qty;else mm.set(k,{sku:i.sku,qty:i.qty,bin:sv.bin});
-    }));
-    x.rows=[...mm.values()];
-    x.bins=new Set(x.saves.map(v=>v.bin)).size;
-    x.qty=x.rows.reduce((a,b)=>a+b.qty,0);
-  });
-  // same user + same date ke sessions ko 1,2,3 number do
-  const cnt={};
-  list.sort((a,b)=>a.ts-b.ts).forEach(x=>{const k=x.date+'|'+x.uk;cnt[k]=(cnt[k]||0)+1;x.n=cnt[k];});
-  return list;
-}
-const dates=()=>[...new Set(buildSessions().map(s=>s.date))].sort().reverse();
-const sessOf=date=>buildSessions().filter(s=>date==='ALL'||s.date===date).sort((a,b)=>a.date===b.date?(a.uk===b.uk?a.ts-b.ts:a.user.localeCompare(b.user)):(a.date<b.date?1:-1));
-const label=s=>s.legacy?t('old_data'):s.user+' · Onshelf '+s.n;
-
-function renderData(){
-  const ds=dates();
-  if(selDate!=='ALL'&&!ds.includes(selDate))selDate=ds[0]||'ALL';
-  const sel=$('dsel');sel.innerHTML='';
-  ds.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=fd(d);sel.append(o)});
-  if(ds.length){const o=document.createElement('option');o.value='ALL';o.textContent=t('all_dates');sel.append(o)}
-  sel.value=selDate;
-  const ss=sessOf(selDate);
-  const SL=$('sessList');SL.innerHTML='';
-  ss.forEach(s=>{
-    const d=document.createElement('div');d.className='sess';
-    const i=document.createElement('div');i.className='i';
-    const ttl=document.createElement('b');ttl.textContent=(selDate==='ALL'?fd(s.date)+' · ':'')+label(s);
-    const pl=document.createElement('span');pl.className='pill '+(s.status==='open'?'open':'done');pl.style.marginLeft='8px';pl.textContent=s.status==='open'?t('s_open'):t('s_done');
-    const sub=document.createElement('div');sub.className='mut';
-    sub.textContent=t('sess_sub',{b:s.bins,r:s.rows.length,q:s.qty,t:hm(s.ts)+(s.end?' – '+hm(s.end):'')});
-    i.append(ttl,pl,sub);
-    const bt=document.createElement('button');bt.className='btn p';bt.textContent='⬇ Excel';bt.onclick=()=>downloadSession(s);
-    const bd=document.createElement('button');bd.className='btn d';bd.textContent='🗑';bd.title=t('del_t');bd.onclick=()=>deleteSession(s);
-    const ac=document.createElement('div');ac.className='acts';ac.append(bt,bd);
-    d.append(i,ac);SL.append(d);
-  });
-  if(!ss.length){SL.innerHTML='<div class="mut"></div>';SL.firstChild.textContent=t('no_sess');}
-  const list=ss.flatMap(s=>s.rows.map(r=>({...r,s})));
-  const tb=$('tb');tb.innerHTML='';
-  list.forEach((x,i)=>{const tr=document.createElement('tr');
-    [i+1,x.sku,x.qty,x.bin,x.s.legacy?'—':x.s.user,x.s.legacy?t('old_short'):(selDate==='ALL'?x.s.date.slice(5)+' #':'#')+x.s.n].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});tb.append(tr)});
-  $('empty').classList.toggle('hide',list.length>0);
-  $('sB').textContent=ss.reduce((a,s)=>a+s.bins,0);
-  $('sR').textContent=list.length;
-  $('sQ').textContent=list.reduce((a,b)=>a+b.qty,0);
-}
-$('rf').onclick=()=>refresh();
-$('dsel').onchange=e=>{selDate=e.target.value;renderData();};
-
-// Excel files hamesha English format mein (S.No, SKU, QTY, BIN)
-function sheet(r){
-  const ws=XLSX.utils.aoa_to_sheet([['S.No','SKU','QTY','BIN'],...r.map((x,i)=>[i+1,x.sku,x.qty,x.bin])]);
-  ws['!cols']=[{wch:6},{wch:24},{wch:8},{wch:14}];return ws;
-}
-function infoSheet(s){
-  const ws=XLSX.utils.aoa_to_sheet([
-    ['User',s.legacy?'—':s.user],['Date',s.date],['Onshelf no. (that day)',s.legacy?'—':s.n],
-    ['Start',hm(s.ts)],['End',s.end?hm(s.end):'(running)'],['Status',s.status==='open'?'Running':'Completed'],
-    ['Total BIN',s.bins],['Total rows',s.rows.length],['Total QTY',s.qty]]);
-  ws['!cols']=[{wch:22},{wch:20}];return ws;
-}
-function sheetName(wb,n0){
-  let n=n0.replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31).trim()||'Sheet',k=2,base=n;
-  while(wb.SheetNames.includes(n)){const x='_'+k++;n=base.slice(0,31-x.length)+x;}
-  return n;
-}
-function saveBlob(blob,fn){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;
-  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
-}
-function writeWb(wb,fn){
-  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
-  saveBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),fn);
-}
-// ek onshelf = ek Excel
-function downloadSession(s){
-  if(typeof XLSX==='undefined'){$('msg2').textContent=t('no_lib');return;}
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,sheet(s.rows),'Onshelf');
-  XLSX.utils.book_append_sheet(wb,infoSheet(s),'Info');
-  const fn='Onshelf_'+s.date+'_'+(s.legacy?'Old':safe(s.user)+'_'+s.n)+'.xlsx';
-  writeWb(wb,fn);
-  $('msg2').textContent=t('dl_start',{f:fn});
-}
-// sab sessions ek file mein, har session ki alag sheet
-$('dl').onclick=()=>{
-  if(typeof XLSX==='undefined'){$('msg2').textContent=t('no_lib');return;}
-  const ss=sessOf(selDate);if(!ss.length){$('msg2').textContent=t('no_dl');return;}
-  const wb=XLSX.utils.book_new();
-  ss.forEach(s=>XLSX.utils.book_append_sheet(wb,sheet(s.rows),sheetName(wb,(selDate==='ALL'?s.date.slice(5)+' ':'')+(s.legacy?'Old':s.user+' '+s.n))));
-  const fn=selDate==='ALL'?'Onshelf_All_Dates.xlsx':'Onshelf_'+selDate+'_AllUsers.xlsx';
-  writeWb(wb,fn);$('msg2').textContent=t('dl_start',{f:fn});
-};
-async function deleteSession(s){
-  if(!online)return;
-  const l=(selDate==='ALL'?fd(s.date)+' · ':'')+label(s);
-  if(!confirm(t('c_del',{l,b:s.bins,q:s.qty})+(s.status==='open'?t('c_del_open'):'')))return;
+// save (duplicate-proof: same attempt = same cid)
+$('save').onclick=async()=>{
+  if(!items.length)return;
+  if(!confirm(t('c_save',{b:bin,n:items.length})))return;
+  $('save').disabled=true;
+  const payload={action:'save',bin,items:items.map(i=>({sku:i.sku,qty:i.qty}))};
+  const sig=JSON.stringify([payload.bin,payload.items]);
+  if(!pend||pend.sig!==sig)pend={sig,cid:rid()+rid()};
+  let done=false;
   try{
-    await api('DELETE','/api/saves',{ids:s.saves.map(v=>v.id),sids:s.legacy?[]:[s.id]});
-    $('msg2').textContent=t('del_ok');await refresh();
-  }catch(e){$('msg2').textContent=t('del_fail',{e:e.message});}
-}
-$('clr').onclick=async()=>{
-  const ss=sessOf(selDate);
-  if(!online||!ss.length)return;
-  const open=ss.filter(s=>s.status==='open').length;
-  if(!confirm(t('c_clear',{d:selDate==='ALL'?t('all_dates'):fd(selDate),o:open?t('c_open',{n:open}):''})))return;
-  try{
-    await api('DELETE','/api/saves',{ids:ss.flatMap(s=>s.saves.map(v=>v.id)),sids:ss.filter(s=>!s.legacy).map(s=>s.id)});
-    $('msg2').textContent=t('cleared');refresh();}
-  catch(e){$('msg2').textContent=t('clear_fail',{e:e.message});}
+    await apiRetry('POST','/api/work',{...payload,cid:pend.cid});
+    done=true;pend=null;
+    const b=bin;bin='';items=[];saveDraft();flushDraft();say('');sayTop(t('saved2',{b}),'ok');
+  }catch(e){if(!e.auth)say(t('save_fail',{e:e.message}),'err');}
+  render();
+  if(done)await loadMine();
 };
 
-// ---- load / live refresh ----
-async function refresh(){
-  try{const r=await api('GET','/api/saves');saves=r.saves||[];srv=r.sessions||[];online=true;banner('');renderData();render();}
-  catch(e){if(e.message!=='BADPIN'){online=false;banner(t('conn_fail',{e:e.message}));render();}}
+// ---- my running onshelf ----
+const mySess=()=>mine.find(s=>s.status==='open');
+async function loadMine(){
+  if(!S.user)return;
+  try{const td=today();const r=await api('GET','/api/data?mine=1&from='+addDays(td,-1)+'&to='+td);mine=r.sessions;banner('');}
+  catch(e){if(!e.auth&&!e.net)banner(t('conn_fail',{e:e.message}));}
+  renderSessBar();
 }
-function startPolling(){clearInterval(poll);poll=setInterval(()=>{if(!document.hidden&&!$('v2').classList.contains('hide'))refresh()},30000);}
-
-// ---- PIN ----
-function showPin(m){$('pinMsg').textContent=m||'';$('pinov').classList.add('on');setTimeout(()=>$('pinIn').focus(),50);}
-async function tryPin(){
-  pin=$('pinIn').value.trim();
-  try{
-    {const r=await api('GET','/api/saves');saves=r.saves||[];srv=r.sessions||[];}
-    ls.set('onshelf-pin',pin);$('pinov').classList.remove('on');$('pinIn').value='';
-    await start();
-  }catch(e){if(e.message!=='BADPIN')$('pinMsg').textContent=e.message;}
+function sessStats(s){
+  const bins=new Set(s.saves.map(v=>v.bin)).size;let q=0,rows=new Set();
+  s.saves.forEach(v=>v.items.forEach(i=>{q+=i.qty;rows.add(v.bin+'\u0001'+i.sku);}));
+  return {bins,qty:q,rows:rows.size};
 }
-$('pinOk').onclick=tryPin;
-$('pinIn').onkeydown=e=>{if(e.key==='Enter')tryPin()};
+function renderSessBar(){
+  const s=S.user?mySess():null;
+  $('sessBar').classList.toggle('hide',!s);
+  if(s){const k=sessStats(s);$('sessInfo').textContent=t('sess_info',{b:k.bins,q:k.qty,t:hm(s.ts)});}
+}
+$('complete').onclick=async()=>{
+  const s=mySess();if(!s)return;
+  if(bin||items.length){alert(t('alert_pending',{b:bin||''}));return;}
+  const k=sessStats(s);
+  if(!confirm(t('c_complete',{b:k.bins,q:k.qty})))return;
+  $('complete').disabled=true;
+  try{await apiRetry('POST','/api/work',{action:'complete'});sayTop(t('complete_ok'),'ok');}
+  catch(e){if(!e.auth)sayTop(t('complete_fail',{e:e.message}),'err');}
+  $('complete').disabled=false;
+  await loadMine();
+};
 
-// ---- boot ----
-async function start(){
-  online=true;renderData();render();
-  if(!bin&&!items.length){
-    try{const d=await api('GET','/api/draft?dev='+encodeURIComponent(dev));
-      if(d&&d.bin&&d.items&&d.items.length){bin=d.bin;items=(d.items||[]).map(i=>({sku:i.sku,qty:i.qty}));ls.set('onshelf-draft',JSON.stringify({bin,items}));render();}}catch(e){}
+// ================= MY WORK / REPORTS =================
+function fillPre(){
+  const adm=S.user&&S.user.role==='admin';
+  const opts=adm?['today','yesterday','week','lastweek','month','lastmonth','last7','custom']:['today','yesterday','last7'];
+  const p=$('pre');p.innerHTML='';
+  opts.forEach(o=>p.append(el('option',{value:o,text:t('preset_'+o)})));
+  if(!opts.includes(sel.pre))sel.pre='today';p.value=sel.pre;
+  $('custom').classList.toggle('hide',!(adm&&sel.pre==='custom'));
+}
+$('pre').onchange=e=>{sel.pre=e.target.value;if(sel.pre==='custom'){const td=today();if(!$('dFrom').value)$('dFrom').value=td;if(!$('dTo').value)$('dTo').value=td;}fillPre();loadWork();};
+$('dFrom').onchange=loadWork;$('dTo').onchange=loadWork;$('rf').onclick=()=>loadWork();
+async function loadWork(){
+  if(!S.user)return;
+  const [f,e]=rangeFor(sel.pre);
+  try{const r=await api('GET','/api/data?from='+f+'&to='+e);wsess=r.sessions;banner('');}
+  catch(err){if(!err.auth)banner(t('conn_fail',{e:err.message}));return;}
+  if(S.user.role==='admin'&&!usersList.length)try{usersList=(await api('GET','/api/users')).users;}catch(x){}
+  renderWork();
+}
+const adm=()=>S.user&&S.user.role==='admin';
+function visible(){return adm()&&sel.chips.size?wsess.filter(s=>sel.chips.has(s.u)):wsess;}
+function renderChips(){
+  const box=$('chips');box.innerHTML='';
+  if(!adm()){box.classList.add('hide');return;}
+  box.classList.remove('hide');
+  const m=new Map();usersList.forEach(u=>m.set(u.lname,u.name));wsess.forEach(s=>m.set(s.u,s.nm));m.set('admin',m.get('admin')||'Admin');
+  box.append(el('button',{class:'chip'+(sel.chips.size?'':' on'),text:t('all_users'),onclick:()=>{sel.chips.clear();renderWork();}}));
+  [...m.entries()].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([l,n])=>
+    box.append(el('button',{class:'chip'+(sel.chips.has(l)?' on':''),text:n,onclick:()=>{sel.chips.has(l)?sel.chips.delete(l):sel.chips.add(l);renderWork();}})));
+}
+function renderWork(){
+  if(!S.user||$('v2').classList.contains('hide')&&!wsess.length&&!usersList.length)return;
+  renderChips();
+  const ss=visible();
+  let bins=0,qty=0;const us=new Set();ss.forEach(s=>{const k=sessStats(s);bins+=k.bins;qty+=k.qty;us.add(s.u);});
+  $('kS').textContent=ss.length;$('kB').textContent=bins;$('kQ').textContent=qty;$('kU').textContent=us.size;
+  // date x user summary (admin)
+  const sb=$('sumT');sb.innerHTML='';
+  if(adm()){
+    const g=new Map();
+    ss.forEach(s=>{const k=s.date+'|'+s.u;if(!g.has(k))g.set(k,{date:s.date,nm:s.nm,n:0,b:0,q:0});const o=g.get(k),x=sessStats(s);o.n++;o.b+=x.bins;o.q+=x.qty;});
+    [...g.values()].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.nm.localeCompare(b.nm)).forEach(o=>sb.append(el('tr',null,...[fd(o.date),o.nm,o.n,o.b,o.q].map(v=>el('td',{text:v})))));
   }
-  startPolling();
+  // session list
+  const L=$('sessList');L.innerHTML='';
+  if(!ss.length){L.append(el('div',{class:'mut',text:t('no_sess')}));return;}
+  const sorted=ss.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.nm.localeCompare(b.nm)||a.ts-b.ts));
+  let lastD='';
+  sorted.forEach(s=>{
+    if(s.date!==lastD){lastD=s.date;L.append(el('div',{class:'dh',text:fd(s.date)}));}
+    const k=sessStats(s);
+    const status=s.status==='open'?t('s_open'):s.auto?t('s_auto'):t('s_done');
+    const title=(adm()?s.nm+' · ':'')+'Onshelf '+s.n;
+    const acts=[el('button',{class:'sm',text:'👁',title:t('t_det'),onclick:()=>{openDet.has(s.id)?openDet.delete(s.id):openDet.add(s.id);renderWork();}}),
+      el('button',{class:'sm',text:'⬇ Excel',title:t('t_xls'),onclick:()=>dlSession(s)})];
+    if(adm()&&s.status==='open')acts.push(el('button',{class:'sm',text:'✓',title:t('t_close'),onclick:()=>closeSess(s)}));
+    if(adm())acts.push(el('button',{class:'sm d',text:'🗑',title:t('t_del'),onclick:()=>delSess(s)}));
+    const card=el('div',{class:'sess'},el('div',{class:'h'},
+      el('div',null,el('b',{text:title}),el('span',{class:'pill '+(s.status==='open'?'open':'done'),text:status}),
+        el('div',{class:'mut',text:t('sess_sub',{b:k.bins,r:k.rows,q:k.qty,t:hm(s.ts)+(s.end?' – '+hm(s.end):'')})})),
+      el('div',{class:'acts'},acts)));
+    if(openDet.has(s.id)){
+      const det=el('div',{class:'det'});
+      s.saves.forEach(v=>{
+        const can=adm()||(s.u===S.user.lname&&s.status==='open');
+        det.append(el('div',{class:'bl'},
+          el('div',{class:'row',style:'justify-content:space-between;align-items:center'},
+            el('b',{text:t('bin_line',{b:v.bin,t:hm(v.ts)})+(v.ed?'  '+t('edited'):'')}),
+            can?el('button',{class:'sm',text:'✏',title:t('t_editbin'),onclick:()=>editBin(s,v)}):null),
+          el('div',{class:'sk',text:v.items.map(i=>i.sku+' × '+i.qty).join(',  ')})));
+      });
+      card.append(det);
+    }
+    L.append(card);
+  });
 }
-loadDraft();applyLang();
-if(!pin)showPin('');
-else api('GET','/api/saves').then(r=>{saves=r.saves||[];srv=r.sessions||[];start();}).catch(e=>{if(e.message!=='BADPIN')banner(t('conn_fail',{e:e.message}));});
+async function dlSession(s){
+  try{const fn='Onshelf_'+s.date+'_'+safeName(s.nm)+'_'+s.n+'.xlsx';await download('/api/report?type=session&id='+encodeURIComponent(s.id),fn);$('msg2').className='msg ok';$('msg2').textContent=t('dl_start',{f:fn});}
+  catch(e){if(!e.auth){$('msg2').className='msg err';$('msg2').textContent=e.message;}}
+}
+$('rpDl').onclick=async()=>{
+  const [f,e]=rangeFor(sel.pre);
+  const users=sel.chips.size?[...sel.chips].join(','):'all';
+  if(!visible().length){$('msg2').className='msg err';$('msg2').textContent=t('rp_none');return;}
+  try{const fn='Onshelf_Report_'+f+'_to_'+e+'.xlsx';await download('/api/report?type=report&from='+f+'&to='+e+'&users='+encodeURIComponent(users),fn);$('msg2').className='msg ok';$('msg2').textContent=t('dl_start',{f:fn});}
+  catch(x){if(!x.auth){$('msg2').className='msg err';$('msg2').textContent=x.message;}}
+};
+async function delSess(s){
+  const k=sessStats(s);
+  if(!confirm(t('c_del',{l:fd(s.date)+' · '+s.nm+' · Onshelf '+s.n,b:k.bins,q:k.qty})+(s.status==='open'?t('c_del_open'):'')))return;
+  try{await api('POST','/api/work',{action:'delete_session',id:s.id});$('msg2').className='msg ok';$('msg2').textContent=t('del_ok');await loadWork();loadMine();}
+  catch(e){if(!e.auth){$('msg2').className='msg err';$('msg2').textContent=e.message;}}
+}
+async function closeSess(s){
+  if(!confirm(t('c_close',{u:s.nm})))return;
+  try{await api('POST','/api/work',{action:'admin_complete',id:s.id});$('msg2').className='msg ok';$('msg2').textContent=t('close_ok');await loadWork();loadMine();}
+  catch(e){if(!e.auth){$('msg2').className='msg err';$('msg2').textContent=e.message;}}
+}
+// saved bin edit (user: own running onshelf; admin: any)
+function openModal(title,body,buttons){$('mT').textContent=title;$('mB').replaceChildren(...body.filter(Boolean));$('mF').replaceChildren(...buttons);$('modal').classList.add('on');}
+function closeModal(){$('modal').classList.remove('on');}
+function editBin(s,v){
+  const rows=v.items.map(i=>({sku:i.sku,qty:i.qty}));
+  const binIn=el('input',{value:v.bin,autocapitalize:'characters'});
+  const list=el('div'),err=el('div',{class:'msg err'});
+  const rmOk=canRm();
+  function draw(){
+    list.replaceChildren(...rows.map((r,idx)=>el('div',{class:'erow'},
+      el('input',{value:r.sku,autocapitalize:'characters',oninput:e=>{r.sku=e.target.value;}}),
+      el('input',{type:'number',min:1,value:r.qty,class:'qin',oninput:e=>{r.qty=e.target.value;}}),
+      rmOk&&rows.length>1?el('button',{class:'sm',text:'✕',onclick:()=>{rows.splice(idx,1);draw();}}):null)));
+  }
+  draw();
+  openModal(t('m_edit_h')+' · '+v.bin,[
+    el('label',{text:t('lbl_bin')}),binIn,el('label',{text:t('lbl_sku')+' / '+t('lbl_qty')}),list,
+    el('button',{class:'btn',style:'margin-top:8px;width:100%',text:t('add_item'),onclick:()=>{rows.push({sku:'',qty:1});draw();}}),
+    rmOk?null:el('div',{class:'mut',style:'margin-top:8px',text:t('m_edit_note')}),err],
+  [el('button',{class:'btn',text:t('cancel'),onclick:closeModal}),
+   el('button',{class:'btn g',text:t('save_btn'),onclick:async function(){
+     const its=rows.map(r=>({sku:String(r.sku).trim(),qty:r.qty})).filter(r=>r.sku);
+     if(!its.length||!binIn.value.trim()){err.textContent=errText('bin_or_items_missing');return;}
+     this.disabled=true;
+     try{await api('POST','/api/work',{action:'edit',id:v.id,bin:binIn.value,items:its});closeModal();$('msg2').className='msg ok';$('msg2').textContent=t('edit_ok');await loadWork();loadMine();}
+     catch(e){if(!e.auth)err.textContent=e.message;this.disabled=false;}
+   }})]);
+}
+
+// ================= USERS (admin) =================
+async function loadUsers(){
+  try{usersList=(await api('GET','/api/users')).users;renderUsers();}
+  catch(e){if(!e.auth){$('msg3').className='msg err';$('msg3').textContent=e.message;}}
+}
+function renderUsers(){
+  const L=$('userList');if(!L)return;L.innerHTML='';
+  usersList.forEach(u=>{
+    const me=S.user&&u.lname===S.user.lname;
+    L.append(el('div',{class:'ur'},
+      el('div',null,el('b',{text:u.name}),
+        el('span',{class:'pill '+(u.role==='admin'?'adm':''),text:t(u.role==='admin'?'role_admin':'role_user')}),
+        el('span',{class:'pill '+(u.active?'on':'off'),text:t(u.active?'pill_active':'pill_off')}),
+        u.role!=='admin'&&u.canRemove?el('span',{class:'pill',text:t('pill_rm')}):null,
+        el('div',{class:'mut',text:u.lastLogin?t('last_login',{t:fd(dkey(u.lastLogin))+' '+hm(u.lastLogin)}):t('never')})),
+      el('div',{class:'acts'},el('button',{class:'sm',text:'✏ '+t('u_editb'),onclick:()=>userForm(u)}),
+        me?null:el('button',{class:'sm d',text:'🗑 '+t('u_del'),onclick:()=>delUser(u)}))));
+  });
+}
+$('uAdd').onclick=()=>userForm(null);
+function userForm(u){
+  const me=u&&S.user&&u.lname===S.user.lname;
+  const name=el('input',{value:u?u.name:'',disabled:!!u,autocomplete:'off'});
+  const pin=el('input',{type:'text',autocomplete:'off',placeholder:u?'':'',value:''});
+  const role=el('select',{disabled:!!me},el('option',{value:'user',text:t('role_user')}),el('option',{value:'admin',text:t('role_admin')}));
+  role.value=u?u.role:'user';
+  const rm=el('input',{type:'checkbox'});rm.checked=u?!!u.canRemove:false;
+  const act=el('input',{type:'checkbox',disabled:!!me});act.checked=u?u.active:true;
+  const err=el('div',{class:'msg err'});
+  const syncRm=()=>{rm.disabled=role.value==='admin';if(role.value==='admin')rm.checked=true;};role.onchange=syncRm;syncRm();
+  const body=[el('label',{text:t('lbl_name')}),name,el('label',{text:u?t('lbl_pin_new'):t('lbl_pin')}),pin,
+    el('label',{text:t('lbl_role')}),role,
+    el('div',{class:'crow'},rm,el('span',{text:t('lbl_remove')})),
+    u?el('div',{class:'crow'},act,el('span',{text:t('lbl_active')})):null,err];
+  openModal(u?t('u_edit'):t('u_new'),body,[
+    el('button',{class:'btn',text:t('cancel'),onclick:closeModal}),
+    el('button',{class:'btn p',text:t('save_btn'),onclick:async function(){
+      this.disabled=true;
+      try{
+        if(u)await api('POST','/api/users',{action:'update',lname:u.lname,pin:pin.value,role:role.value,canRemove:rm.checked,active:act.checked});
+        else await api('POST','/api/users',{action:'create',name:name.value,pin:pin.value,role:role.value,canRemove:rm.checked});
+        closeModal();$('msg3').className='msg ok';$('msg3').textContent=t('u_saved');await loadUsers();
+      }catch(e){if(!e.auth)err.textContent=e.message;this.disabled=false;}
+    }})]);
+}
+async function delUser(u){
+  if(!confirm(t('c_udel',{n:u.name})))return;
+  try{await api('POST','/api/users',{action:'delete',lname:u.lname});$('msg3').className='msg ok';$('msg3').textContent=t('u_deleted');await loadUsers();}
+  catch(e){if(!e.auth){$('msg3').className='msg err';$('msg3').textContent=e.message;}}
+}
+$('modal').addEventListener('mousedown',e=>{if(e.target===$('modal'))closeModal();});
+
+boot();
 </script>
 </body>
 </html>
