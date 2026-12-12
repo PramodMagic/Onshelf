@@ -1,0 +1,9 @@
+{
+  "name": "onshelf-tool",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Bin on-shelf scanning tool: login, admin/user roles, user-wise and date-wise Excel reports",
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  }
+}
